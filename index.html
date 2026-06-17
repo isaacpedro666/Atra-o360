@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Código da Atração — Angola</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* ── TOKENS ── */
+:root {
+  --ink:    #0C0B09;
+  --gold:   #BF8A30;
+  --gold2:  #E8B84B;
+  --ember:  #C0392B;
+  --cream:  #F5F0E8;
+  --mist:   #E8E2D8;
+  --smoke:  #7A7166;
+  --white:  #FFFFFF;
+  --r:      6px;
+}
+
+/* ── RESET ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ── STICKY TIMER BAR ── */
+.bar{
+  position:sticky;top:0;z-index:999;
+  background:var(--ember);
+  color:#fff;
+  text-align:center;
+  padding:11px 16px;
+  font-size:13px;font-weight:700;letter-spacing:.3px;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.bar-timer{
+  background:rgba(0,0,0,.25);
+  border-radius:4px;
+  padding:3px 10px;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:1px;
+  font-size:14px;
+}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero{
+  background:var(--ink);
+  color:var(--white);
+  padding:64px 24px 72px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+/* warm glow behind headline */
+.hero::after{
+  content:'';position:absolute;
+  top:-80px;left:50%;transform:translateX(-50%);
+  width:700px;height:500px;
+  background:radial-gradient(ellipse at center,rgba(191,138,48,.18) 0%,transparent 68%);
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid rgba(232,184,75,.35);
+  background:rgba(232,184,75,.08);
+  color:var(--gold2);
+  font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  padding:5px 14px;border-radius:20px;margin-bottom:30px;
+}
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(34px,7.5vw,70px);
+  line-height:1.06;
+  letter-spacing:-.5px;
+  max-width:820px;margin:0 auto 22px;
+}
+.hero h1 .accent{color:var(--gold2);}
+.hero h1 .italic{font-style:italic;}
+.hero-lead{
+  font-size:clamp(15px,2.2vw,19px);
+  color:rgba(255,255,255,.68);
+  max-width:560px;margin:0 auto 44px;
+  line-height:1.7;font-weight:400;
+}
+
+/* social proof strip */
+.proof-strip{
+  display:flex;justify-content:center;
+  gap:clamp(20px,5vw,56px);
+  flex-wrap:wrap;
+  margin-bottom:48px;
+}
+.proof-unit{text-align:center;}
+.proof-n{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(28px,5vw,44px);
+  color:var(--gold2);line-height:1;
+}
+.proof-l{font-size:11px;color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:1.2px;margin-top:4px;}
+
+/* ── PRIMARY CTA BUTTON ── */
+.btn-primary{
+  display:inline-block;
+  background:linear-gradient(135deg,#E8B84B 0%,#BF8A30 100%);
+  color:var(--ink);
+  font-size:clamp(15px,2vw,18px);font-weight:800;letter-spacing:.2px;
+  padding:18px 44px;border-radius:var(--r);
+  border:none;cursor:pointer;
+  box-shadow:0 4px 28px rgba(191,138,48,.4);
+  transition:transform .18s,box-shadow .18s;
+  line-height:1.2;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(191,138,48,.55);}
+.btn-micro{font-size:12px;color:rgba(255,255,255,.35);margin-top:11px;letter-spacing:.2px;}
+
+/* ══════════════════════════════════════════
+   PAIN BLOCK — dark, full bleed
+══════════════════════════════════════════ */
+.pain{
+  background:#111008;
+  color:var(--white);
+  padding:80px 24px;
+}
+.pain-inner{max-width:860px;margin:0 auto;}
+.eyebrow{
+  font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+.pain h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(26px,4.5vw,46px);
+  line-height:1.18;margin-bottom:18px;
+}
+.pain-lead{font-size:17px;color:rgba(255,255,255,.62);line-height:1.72;max-width:620px;margin-bottom:44px;}
+.pain-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+}
+.pain-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(192,57,43,.22);
+  border-left:3px solid var(--ember);
+  border-radius:var(--r);
+  padding:20px 22px;
+  font-size:15px;color:rgba(255,255,255,.72);line-height:1.6;
+}
+.pain-card b{color:#fff;display:block;margin-bottom:4px;font-size:14px;}
+
+/* ══════════════════════════════════════════
+   BRIDGE — light, breathe
+══════════════════════════════════════════ */
+.bridge{
+  background:var(--cream);
+  padding:80px 24px;text-align:center;
+}
+.bridge-inner{max-width:700px;margin:0 auto;}
+.bridge h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(26px,4vw,44px);
+  line-height:1.2;margin-bottom:20px;color:var(--ink);
+}
+.bridge h2 em{font-style:italic;color:var(--gold);}
+.bridge p{font-size:17px;color:var(--smoke);line-height:1.75;max-width:580px;margin:0 auto 36px;}
+
+/* ══════════════════════════════════════════
+   WHAT YOU GET — dark cards
+══════════════════════════════════════════ */
+.what{background:var(--ink);color:var(--white);padding:80px 24px;}
+.what-inner{max-width:920px;margin:0 auto;}
+.what h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(26px,4vw,44px);line-height:1.18;
+  margin-bottom:10px;
+}
+.what-sub{font-size:16px;color:rgba(255,255,255,.55);margin-bottom:48px;line-height:1.6;}
+.what-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+}
+.what-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  padding:28px 24px;
+  transition:border-color .2s,background .2s;
+}
+.what-card:hover{border-color:rgba(232,184,75,.3);background:rgba(232,184,75,.05);}
+.what-icon{font-size:26px;margin-bottom:14px;}
+.what-card h3{font-size:17px;font-weight:700;margin-bottom:8px;color:var(--gold2);}
+.what-card p{font-size:14px;color:rgba(255,255,255,.58);line-height:1.68;}
+
+/* ══════════════════════════════════════════
+   CHAPTER LIST — cream, clean
+══════════════════════════════════════════ */
+.chapters{background:var(--cream);padding:80px 24px;}
+.chapters-inner{max-width:860px;margin:0 auto;}
+.chapters h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(26px,4vw,44px);line-height:1.18;
+  margin-bottom:10px;color:var(--ink);
+}
+.chapters-sub{font-size:16px;color:var(--smoke);margin-bottom:44px;line-height:1.6;}
+.chapter-row{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:24px 0;
+  border-bottom:1px solid var(--mist);
+}
+.chapter-row:last-child{border-bottom:none;}
+.ch-icon{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--ink);color:var(--gold2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.ch-text h3{font-size:17px;font-weight:700;margin-bottom:5px;color:var(--ink);}
+.ch-text p{font-size:14px;color:var(--smoke);line-height:1.65;}
+.ch-badge{
+  display:inline-block;margin-left:8px;
+  background:var(--ember);color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:2px 7px;border-radius:3px;vertical-align:middle;
+}
+
+/* ══════════════════════════════════════════
+   TESTIMONIALS — dark warm
+══════════════════════════════════════════ */
+.testi{background:#111008;color:var(--white);padding:80px 24px;}
+.testi-inner{max-width:920px;margin:0 auto;}
+.testi h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(24px,4vw,42px);line-height:1.2;
+  margin-bottom:10px;
+}
+.testi-sub{font-size:16px;color:rgba(255,255,255,.5);margin-bottom:48px;}
+.testi-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+.testi-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;
+  padding:28px 24px;
+  position:relative;
+}
+.testi-card::before{
+  content:'\201C';
+  font-family:'DM Serif Display',serif;
+  font-size:80px;line-height:.8;
+  color:rgba(232,184,75,.15);
+  position:absolute;top:16px;left:20px;
+}
+.stars{color:var(--gold2);font-size:13px;letter-spacing:2px;margin-bottom:16px;}
+.testi-q{
+  font-size:15px;color:rgba(255,255,255,.78);
+  line-height:1.72;font-style:italic;
+  margin-bottom:22px;
+  position:relative;z-index:1;
+}
+.testi-who{display:flex;align-items:center;gap:12px;}
+.testi-ava{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold) 0%,#8B5E0A 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:13px;color:var(--ink);flex-shrink:0;
+}
+.testi-nm{font-size:13px;font-weight:700;}
+.testi-loc{font-size:11px;color:rgba(255,255,255,.38);margin-top:2px;}
+
+/* big quote */
+.big-quote{
+  margin-top:56px;
+  background:rgba(232,184,75,.07);
+  border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;
+  padding:32px 32px 32px 36px;
+}
+.big-quote p{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(18px,3vw,26px);
+  font-style:italic;
+  color:rgba(255,255,255,.85);
+  line-height:1.5;
+}
+.big-quote cite{display:block;margin-top:12px;font-size:13px;color:var(--gold);font-style:normal;font-weight:600;}
+
+/* ══════════════════════════════════════════
+   PRICE BLOCK — the anchor
+══════════════════════════════════════════ */
+.price-section{
+  background:var(--ink);
+  padding:80px 24px;
+  position:relative;overflow:hidden;
+}
+.price-section::before{
+  content:'';position:absolute;
+  bottom:-200px;left:50%;transform:translateX(-50%);
+  width:800px;height:600px;
+  background:radial-gradient(ellipse,rgba(191,138,48,.1) 0%,transparent 65%);
+  pointer-events:none;
+}
+.price-inner{max-width:680px;margin:0 auto;text-align:center;position:relative;}
+.price-section h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(26px,4vw,44px);color:var(--white);
+  line-height:1.2;margin-bottom:12px;
+}
+.price-section .ps{font-size:16px;color:rgba(255,255,255,.5);margin-bottom:48px;line-height:1.6;}
+
+.price-box{
+  background:#161410;
+  border:1px solid rgba(232,184,75,.25);
+  border-radius:14px;
+  padding:clamp(32px,5vw,52px) clamp(24px,5vw,52px);
+  position:relative;
+  overflow:hidden;
+}
+/* subtle shimmer top edge */
+.price-box::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+}
+
+/* ANCHOR PRICE */
+.anchor-row{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-bottom:6px;
+}
+.anchor-label{font-size:12px;color:rgba(255,255,255,.35);font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+.anchor-price{
+  font-size:22px;color:rgba(255,255,255,.3);
+  text-decoration:line-through;
+  font-weight:700;
+}
+.anchor-save{
+  background:var(--ember);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  padding:3px 9px;border-radius:4px;
+}
+
+/* REAL PRICE */
+.real-price{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(64px,14vw,100px);
+  color:var(--gold2);
+  line-height:1;
+  letter-spacing:-2px;
+}
+.real-currency{font-size:clamp(28px,5vw,40px);vertical-align:super;letter-spacing:0;}
+.real-note{font-size:13px;color:rgba(255,255,255,.35);margin-top:6px;margin-bottom:36px;}
+
+/* includes list */
+.includes{
+  list-style:none;text-align:left;
+  margin-bottom:36px;
+  display:flex;flex-direction:column;gap:0;
+}
+.includes li{
+  padding:13px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  font-size:15px;color:rgba(255,255,255,.8);
+  display:flex;align-items:flex-start;gap:12px;line-height:1.5;
+}
+.includes li:last-child{border-bottom:none;}
+.includes li .tick{color:var(--gold2);font-size:16px;flex-shrink:0;margin-top:1px;}
+.includes li .bonus-tag{
+  display:inline-block;margin-left:6px;
+  background:rgba(232,184,75,.15);color:var(--gold2);
+  font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  padding:1px 6px;border-radius:3px;
+}
+
+.btn-price{
+  display:block;width:100%;
+  background:linear-gradient(135deg,#E8B84B 0%,#BF8A30 100%);
+  color:var(--ink);
+  font-size:clamp(16px,2.5vw,19px);font-weight:800;
+  padding:20px 24px;border-radius:var(--r);
+  border:none;cursor:pointer;
+  box-shadow:0 6px 32px rgba(191,138,48,.4);
+  letter-spacing:.2px;line-height:1.3;
+  transition:transform .18s,box-shadow .18s;
+}
+.btn-price:hover{transform:translateY(-3px);box-shadow:0 10px 44px rgba(191,138,48,.55);}
+
+.guarantee-row{
+  margin-top:22px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:13px;color:rgba(255,255,255,.38);line-height:1.55;
+}
+.guarantee-row .shield{font-size:20px;}
+
+/* payment logos */
+.pay-row{
+  margin-top:24px;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.pay-chip{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:5px;padding:5px 12px;
+  font-size:12px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.5px;
+}
+
+/* urgency note below box */
+.urgency-note{
+  margin-top:22px;
+  font-size:13px;color:rgba(255,255,255,.35);
+}
+.urgency-note span{color:var(--ember);font-weight:700;}
+
+/* ══════════════════════════════════════════
+   FAQ
+══════════════════════════════════════════ */
+.faq{background:var(--cream);padding:80px 24px;}
+.faq-inner{max-width:720px;margin:0 auto;}
+.faq h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(24px,4vw,40px);
+  margin-bottom:10px;color:var(--ink);line-height:1.2;
+}
+.faq-sub{font-size:16px;color:var(--smoke);margin-bottom:44px;}
+.faq-item{border-bottom:1px solid var(--mist);padding:22px 0;}
+.faq-q{
+  font-size:16px;font-weight:700;color:var(--ink);
+  margin-bottom:10px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+}
+.faq-q .arr{color:var(--gold);font-size:18px;flex-shrink:0;transition:transform .2s;}
+.faq-a{font-size:14px;color:var(--smoke);line-height:1.75;}
+
+/* ══════════════════════════════════════════
+   FINAL CTA
+══════════════════════════════════════════ */
+.final{
+  background:var(--ink);
+  color:var(--white);
+  padding:100px 24px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.final::before{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:500px;
+  background:radial-gradient(ellipse,rgba(191,138,48,.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.final h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(28px,5vw,54px);
+  max-width:720px;margin:0 auto 18px;line-height:1.15;
+  position:relative;
+}
+.final h2 em{font-style:italic;color:var(--gold2);}
+.final p{
+  font-size:17px;color:rgba(255,255,255,.58);
+  max-width:480px;margin:0 auto 44px;line-height:1.7;
+  position:relative;
+}
+.final .btn-primary{position:relative;}
+
+/* ── FOOTER ── */
+footer{
+  background:#080806;
+  text-align:center;padding:28px 20px;
+  font-size:12px;color:rgba(255,255,255,.2);
+  border-top:1px solid rgba(255,255,255,.04);
+  line-height:2;
+}
+
+/* ── PULSE ANIMATION ── */
+@keyframes pulse-gold{
+  0%,100%{box-shadow:0 4px 28px rgba(191,138,48,.4);}
+  50%{box-shadow:0 4px 44px rgba(191,138,48,.65);}
+}
+.pulse{animation:pulse-gold 2.8s ease-in-out infinite;}
+.pulse:hover{animation:none;}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ── MOBILE TWEAKS ── */
+@media(max-width:520px){
+  .hero{padding:52px 18px 60px;}
+  .price-box{padding:32px 20px;}
+  .proof-strip{gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ COUNTDOWN BAR ══ -->
+<div class="bar">
+  🔥 Oferta de Lançamento encerra em &nbsp;
+  <span class="bar-timer" id="timer">23:47:12</span>
+  &nbsp;— depois volta para 7.900 Kz
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-tag">🇦🇴 Exclusivo Angola · Método Comprovado</div>
+
+  <h1>
+    Aprende a <span class="accent italic">atrair</span> qualquer pessoa<br>
+    antes de dizer uma única palavra
+  </h1>
+
+  <p class="hero-lead">
+    O guia de psicologia da atração que revela o que acontece
+    nos primeiros 7 segundos — e como usares isso a teu favor,
+    hoje mesmo.
+  </p>
+
+  <div class="proof-strip">
+    <div class="proof-unit">
+      <div class="proof-n">2.400+</div>
+      <div class="proof-l">Leitores em Angola</div>
+    </div>
+    <div class="proof-unit">
+      <div class="proof-n">7 seg</div>
+      <div class="proof-l">Para criar impacto real</div>
+    </div>
+    <div class="proof-unit">
+      <div class="proof-n">4.7★</div>
+      <div class="proof-l">Avaliação média</div>
+    </div>
+    <div class="proof-unit">
+      <div class="proof-n">30 dias</div>
+      <div class="proof-l">Para transformação visível</div>
+    </div>
+  </div>
+
+  <a href="#preco" class="btn-primary pulse">
+    QUERO O EBOOK — 4.500 KZ →
+  </a>
+  <p class="btn-micro">📱 Acesso imediato · PDF · Funciona no telemóvel · Garantia 7 dias</p>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     PAIN
+══════════════════════════════════════════ -->
+<section class="pain">
+  <div class="pain-inner reveal">
+    <p class="eyebrow">A realidade que ninguém te conta</p>
+    <h2>Já sentiste isto?</h2>
+    <p class="pain-lead">
+      Não és o problema. O problema é que ninguém te ensinou como a atração realmente funciona. E enquanto não souberes, continuarás a repetir os mesmos padrões.
+    </p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <b>A conversa morre em minutos</b>
+        Conheces pessoas interessantes mas não sabes o que dizer a seguir.
+      </div>
+      <div class="pain-card">
+        <b>Sentes-te invisível</b>
+        Em grupos ou eventos, és aquele que ninguém repara logo.
+      </div>
+      <div class="pain-card">
+        <b>Encontros que não evoluem</b>
+        Correu bem mas a pessoa sumiu — e não percebes porquê.
+      </div>
+      <div class="pain-card">
+        <b>Pareces forçado ao abordar</b>
+        Tentas iniciar conversa mas soa a ensaiado e a outra pessoa nota.
+      </div>
+      <div class="pain-card">
+        <b>Vida amorosa estagnada</b>
+        Há meses — talvez anos — sem uma conexão genuína.
+      </div>
+      <div class="pain-card">
+        <b>Vês outros conquistarem facilmente</b>
+        E não percebes o que têm que tu não tens.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     BRIDGE
+══════════════════════════════════════════ -->
+<section class="bridge">
+  <div class="bridge-inner reveal">
+    <p class="eyebrow" style="color:var(--gold);">A solução existe</p>
+    <h2>Atração não é sorte.<br><em>É psicologia.</em></h2>
+    <p>
+      O teu cérebro — e o cérebro de quem te observa — processa centenas de sinais em milissegundos. Postura, tom de voz, contacto visual, ritmo da fala. Esses sinais decidem se há interesse ou não, muito antes das palavras entrarem em jogo.
+    </p>
+    <p style="margin-top:0;font-size:17px;color:var(--smoke);line-height:1.75;max-width:580px;margin:0 auto 36px;">
+      Quando entendes esses mecanismos, deixas de depender da sorte. Começas a construir atração consciente — em qualquer contexto, com qualquer pessoa.
+    </p>
+    <a href="#preco" class="btn-primary" style="background:linear-gradient(135deg,var(--gold) 0%,#8B5E0A 100%);color:#fff;">
+      VER O QUE ESTÁ DENTRO →
+    </a>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     WHAT YOU GET
+══════════════════════════════════════════ -->
+<section class="what">
+  <div class="what-inner reveal">
+    <p class="eyebrow">O método</p>
+    <h2>O que o Código da Atração te dá</h2>
+    <p class="what-sub">Não são teorias vagas. São ferramentas que aplicas no mesmo dia.</p>
+    <div class="what-grid">
+      <div class="what-card">
+        <div class="what-icon">🧠</div>
+        <h3>A Ciência dos 7 Segundos</h3>
+        <p>Como o cérebro cria julgamentos instantâneos e como controlar a impressão que deixas desde o primeiro momento.</p>
+      </div>
+      <div class="what-card">
+        <div class="what-icon">🪞</div>
+        <h3>Linguagem Corporal Real</h3>
+        <p>Postura, gestos, contacto visual, tom de voz — os sinais que comunicam confiança muito antes de abrires a boca.</p>
+      </div>
+      <div class="what-card">
+        <div class="what-icon">🗣️</div>
+        <h3>Comunicação Magnética</h3>
+        <p>Escuta ativa, curiosidade genuína e revelação estratégica — os três pilares que criam conexão profunda e duradoura.</p>
+      </div>
+      <div class="what-card">
+        <div class="what-icon">👁️</div>
+        <h3>Ler Sinais de Interesse</h3>
+        <p>Espelhamento, sorriso genuíno, redução de espaço — aprende a identificar quando a outra pessoa está realmente interessada.</p>
+      </div>
+      <div class="what-card">
+        <div class="what-icon">✨</div>
+        <h3>A Regra dos 3 Tópicos</h3>
+        <p>A técnica avançada que transforma conversas superficiais em conexões emocionais — sem ser invasivo nem forçado.</p>
+      </div>
+      <div class="what-card">
+        <div class="what-icon">🔥</div>
+        <h3>Magnetismo Diário</h3>
+        <p>5 hábitos que qualquer pessoa pode adoptar hoje para mudar a energia que emana e a forma como os outros a percebem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CHAPTERS
+══════════════════════════════════════════ -->
+<section class="chapters">
+  <div class="chapters-inner reveal">
+    <p class="eyebrow" style="color:var(--gold);">Dentro do ebook</p>
+    <h2>Tudo o que vais aprender</h2>
+    <p class="chapters-sub">6 capítulos. Do fundamento à estratégia avançada.</p>
+
+    <div class="chapter-row">
+      <div class="ch-icon">🎯</div>
+      <div class="ch-text">
+        <h3>Capítulo 1 — Fundamentos da Atração Psicológica <span class="ch-badge">Base</span></h3>
+        <p>O que é atração de verdade, como o cérebro a processa e os comportamentos-chave que a activam instantaneamente.</p>
+      </div>
+    </div>
+    <div class="chapter-row">
+      <div class="ch-icon">💪</div>
+      <div class="ch-text">
+        <h3>Capítulo 2 — Autoconfiança: A Base de Tudo <span class="ch-badge">Essencial</span></h3>
+        <p>A posição de poder de 2 minutos, postura ereta, gestos controlados e presença consciente que mudam como te percebem.</p>
+      </div>
+    </div>
+    <div class="chapter-row">
+      <div class="ch-icon">💬</div>
+      <div class="ch-text">
+        <h3>Capítulo 3 — A Arte de Conectar</h3>
+        <p>Os três pilares da comunicação magnética: escuta ativa, curiosidade genuína e revelação estratégica.</p>
+      </div>
+    </div>
+    <div class="chapter-row">
+      <div class="ch-icon">⚡</div>
+      <div class="ch-text">
+        <h3>Capítulo 4 — A Primeira Impressão Decisiva <span class="ch-badge">Mais Importante</span></h3>
+        <p>A regra dos 55%–38%–7%: visual, voz e palavras. Como optimizar cada elemento para criar impacto imediato.</p>
+      </div>
+    </div>
+    <div class="chapter-row">
+      <div class="ch-icon">🔍</div>
+      <div class="ch-text">
+        <h3>Capítulo 5 — Sinais de Interesse e Reciprocidade</h3>
+        <p>Como ler e responder aos sinais da outra pessoa para intensificar a conexão no momento certo.</p>
+      </div>
+    </div>
+    <div class="chapter-row">
+      <div class="ch-icon">🚀</div>
+      <div class="ch-text">
+        <h3>Capítulo 6 — Estratégias Avançadas de Magnetismo</h3>
+        <p>Poder do mistério, paixão contagiante, escuta profunda e a Regra dos 3 Tópicos para conversas inesquecíveis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
+<section class="testi">
+  <div class="testi-inner reveal">
+    <p class="eyebrow">Resultados reais</p>
+    <h2>O que dizem os leitores em Angola</h2>
+    <p class="testi-sub">Pessoas comuns. Transformações reais.</p>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-q">"Em 2 semanas de aplicar as técnicas, as pessoas passaram a procurar-me para conversar. Antes era sempre eu a tentar. Isto mudou tudo."</p>
+        <div class="testi-who">
+          <div class="testi-ava">KM</div>
+          <div>
+            <div class="testi-nm">Kiluanje M.</div>
+            <div class="testi-loc">Luanda · 27 anos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-q">"Fui a um evento e uma rapariga disse: 'és a pessoa mais interessante com quem já falei.' Nunca isso me tinha acontecido. É a técnica de escuta ativa — funciona mesmo."</p>
+        <div class="testi-who">
+          <div class="testi-ava">DC</div>
+          <div>
+            <div class="testi-nm">Domingos C.</div>
+            <div class="testi-loc">Benguela · 31 anos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-q">"Tinha muita vergonha de abordar pessoas. Pratiquei a posição de poder como o livro ensina e em 30 dias a minha postura e energia mudaram completamente."</p>
+        <div class="testi-who">
+          <div class="testi-ava">AF</div>
+          <div>
+            <div class="testi-nm">Angelina F.</div>
+            <div class="testi-loc">Huambo · 24 anos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="big-quote">
+      <p>"Comprei sem acreditar muito. Em 3 semanas estava a ver diferença real — não apenas na minha vida amorosa, mas também no trabalho e com os amigos. A psicologia da atração funciona em todos os contextos."</p>
+      <cite>— Ricardo V., Luanda, 34 anos</cite>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     PRICE
+══════════════════════════════════════════ -->
+<section class="price-section" id="preco">
+  <div class="price-inner reveal">
+    <p class="eyebrow" style="color:var(--gold);">Investimento</p>
+    <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(26px,4vw,44px);color:var(--white);line-height:1.2;margin-bottom:12px;">
+      Um preço que qualquer angolano<br>consegue hoje
+    </h2>
+    <p class="ps">Pagamento único. Acesso imediato. Sem mensalidades.</p>
+
+    <div class="price-box">
+      <!-- ANCHOR -->
+      <div class="anchor-row">
+        <span class="anchor-label">Preço normal</span>
+        <span class="anchor-price">7.900 Kz</span>
+        <span class="anchor-save">POUPA 43%</span>
+      </div>
+
+      <!-- REAL PRICE -->
+      <div class="real-price">
+        <span class="real-currency">Kz</span>4.500
+      </div>
+      <p class="real-note">Preço de lançamento · Pagamento único · Acesso eterno</p>
+
+      <!-- INCLUDES -->
+      <ul class="includes">
+        <li>
+          <span class="tick">✓</span>
+          <span>Ebook completo <b>Código da Atração</b> — 6 capítulos em PDF</span>
+        </li>
+        <li>
+          <span class="tick">✓</span>
+          <span>
+            <b>Guia de Técnicas Rápidas</b> — aplica em 24h
+            <span class="bonus-tag">Bónus</span>
+          </span>
+        </li>
+        <li>
+          <span class="tick">✓</span>
+          <span>
+            <b>Checklist Diária de Magnetismo</b> — 5 min por dia
+            <span class="bonus-tag">Bónus</span>
+          </span>
+        </li>
+        <li>
+          <span class="tick">✓</span>
+          <span>Acesso imediato por <b>WhatsApp ou e-mail</b></span>
+        </li>
+        <li>
+          <span class="tick">✓</span>
+          <span>Funciona em qualquer <b>telemóvel, tablet ou PC</b></span>
+        </li>
+      </ul>
+
+      <!-- CTA -->
+      <button class="btn-price pulse" onclick="window.location='#'">
+        COMPRAR AGORA — 4.500 KZ →
+      </button>
+
+      <!-- GUARANTEE -->
+      <div class="guarantee-row">
+        <span class="shield">🔒</span>
+        <span><b style="color:rgba(255,255,255,.65);">Garantia de 7 dias.</b> Se não ficares satisfeito, devolvemos o dinheiro na totalidade — sem perguntas, sem complicações.</span>
+      </div>
+
+      <!-- PAYMENT METHODS -->
+      <div class="pay-row">
+        <div class="pay-chip">MULTICAIXA</div>
+        <div class="pay-chip">M-PESA</div>
+        <div class="pay-chip">TRANSFERÊNCIA</div>
+        <div class="pay-chip">UNITEL MONEY</div>
+      </div>
+    </div>
+
+    <p class="urgency-note">
+      ⏰ Este preço está disponível por tempo limitado.
+      <span>Depois volta para 7.900 Kz.</span>
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════ -->
+<section class="faq">
+  <div class="faq-inner reveal">
+    <p class="eyebrow" style="color:var(--gold);">Perguntas frequentes</p>
+    <h2>Tens dúvidas? Temos respostas.</h2>
+    <p class="faq-sub">As perguntas mais comuns antes da compra.</p>
+
+    <div class="faq-item">
+      <div class="faq-q">Como recebo o ebook depois de pagar? <span class="arr">↓</span></div>
+      <div class="faq-a">Imediatamente após a confirmação do pagamento recebes um link por WhatsApp ou e-mail. Sem esperas, sem complicações.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Funciona para quem é muito tímido? <span class="arr">↓</span></div>
+      <div class="faq-a">Sim — e foi exactamente pensado para isso. O método começa por técnicas simples (postura, contacto visual, ritmo de fala) que qualquer pessoa pode praticar sozinha antes de interagir com alguém.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Posso ler no telemóvel? <span class="arr">↓</span></div>
+      <div class="faq-a">Totalmente. O PDF é optimizado para leitura em qualquer ecrã — Android, iPhone, tablet ou computador.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Em quanto tempo vejo resultados? <span class="arr">↓</span></div>
+      <div class="faq-a">A maioria dos leitores nota diferenças nas primeiras 1 a 2 semanas. Aplicando as técnicas do Capítulo 2 logo no primeiro dia, a mudança começa imediatamente.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Funciona para homens e mulheres? <span class="arr">↓</span></div>
+      <div class="faq-a">Sim. Os princípios psicológicos da atração são universais. O guia foi usado com sucesso por pessoas de todos os géneros e idades entre 18 e 45 anos.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">E se não gostar? <span class="arr">↓</span></div>
+      <div class="faq-a">Tens 7 dias de garantia total. Se por qualquer razão não ficares satisfeito, entra em contacto e devolves o valor integralmente. Risco zero da tua parte.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Como faço o pagamento? <span class="arr">↓</span></div>
+      <div class="faq-a">Aceitamos Multicaixa Express, M-Pesa, Unitel Money e transferência bancária. Todos os métodos são seguros e dentro de Angola.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FINAL CTA
+══════════════════════════════════════════ -->
+<section class="final">
+  <h2>A pessoa certa não vai<br><em>esperar para sempre.</em></h2>
+  <p>A tua vida social e amorosa pode ser completamente diferente. A decisão está a um clique de distância.</p>
+  <a href="#preco" class="btn-primary pulse">
+    GARANTIR O MEU EXEMPLAR — 4.500 KZ →
+  </a>
+  <p style="margin-top:16px;font-size:12px;color:rgba(255,255,255,.25);position:relative;">
+    Acesso imediato · PDF · Funciona em qualquer telemóvel · Garantia de 7 dias
+  </p>
+</section>
+
+<footer>
+  © 2025 Código da Atração · Angola<br>
+  Todos os direitos reservados · contacto@codigodaatracao.ao<br>
+  <span style="font-size:10px;color:rgba(255,255,255,.12);">Este produto é digital e entregue por download imediato. Os resultados podem variar conforme a aplicação individual das técnicas.</span>
+</footer>
+
+
+<!-- ══ SCRIPTS ══ -->
+<script>
+/* ── COUNTDOWN TIMER ── */
+(function(){
+  // set end time 23h59m from now
+  const key='cda_end';
+  let end=localStorage.getItem(key);
+  if(!end){
+    end=Date.now()+23*3600*1000+59*60*1000;
+    try{localStorage.setItem(key,end);}catch(e){}
+  }
+  const el=document.getElementById('timer');
+  function tick(){
+    const diff=+end-Date.now();
+    if(diff<=0){el.textContent='00:00:00';return;}
+    const h=Math.floor(diff/3600000);
+    const m=Math.floor((diff%3600000)/60000);
+    const s=Math.floor((diff%60000)/1000);
+    el.textContent=[h,m,s].map(n=>String(n).padStart(2,'0')).join(':');
+  }
+  tick();setInterval(tick,1000);
+})();
+
+/* ── SCROLL REVEAL ── */
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(e=>e.classList.add('visible'));return;
+  }
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');obs.unobserve(en.target);}});
+  },{threshold:.12});
+  els.forEach(e=>obs.observe(e));
+})();
+</script>
+</body>
+</html>
